@@ -9,6 +9,8 @@ from scion_sdk.exceptions import AuthError
 
 from stirlingpdf_agent.api_client import StirlingPdfApi
 
+from .fixtures import TEST_API_KEY
+
 pytestmark = pytest.mark.spec("CONN-STIRLINGPDF-AGENT-R001")
 
 
@@ -36,7 +38,7 @@ def test_status_tool_is_listed_read_only(monkeypatch):
 
 
 def test_status_calls_the_status_route_with_the_api_key():
-    client = StirlingPdfApi(base_url="http://pdf.test", token="key")
+    client = StirlingPdfApi(base_url="http://pdf.test", token=TEST_API_KEY)
     client._session.get = MagicMock(
         return_value=_response(200, {"status": "UP", "version": "3.1.0"})
     )
@@ -44,11 +46,11 @@ def test_status_calls_the_status_route_with_the_api_key():
     assert result.data == {"status": "UP", "version": "3.1.0"}
     call = client._session.get.call_args
     assert call.kwargs["url"] == "http://pdf.test/api/v1/info/status"
-    assert call.kwargs["headers"]["X-API-KEY"] == "key"
+    assert call.kwargs["headers"]["X-API-KEY"] == TEST_API_KEY
 
 
 def test_status_maps_401_to_an_authentication_error():
-    client = StirlingPdfApi(base_url="http://pdf.test", token="key")
+    client = StirlingPdfApi(base_url="http://pdf.test", token=TEST_API_KEY)
     client._session.get = MagicMock(return_value=_response(401, {}))
     with pytest.raises(AuthError):
         client.get_status()

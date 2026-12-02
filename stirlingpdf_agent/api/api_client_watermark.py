@@ -9,7 +9,7 @@ from scion_sdk.exceptions import (
     require_auth,
 )
 
-from stirlingpdf_agent.api.api_client_base import BaseApiClient
+from stirlingpdf_agent.api.api_client_base import BaseApiClient, _DEFAULT_TIMEOUT
 from stirlingpdf_agent.api.files import read_input
 from stirlingpdf_agent.stirlingpdf_agent_models import AddWatermarkModel, Response
 
@@ -47,7 +47,7 @@ class WatermarkClient(BaseApiClient):
         """
         try:
             response = self._session.get(
-                url=f"{self.url}/info/status", headers=self.headers
+                url=f"{self.url}/info/status", headers=self.headers, timeout=_DEFAULT_TIMEOUT
             )
             response.raise_for_status()
             return Response(response=response, data=response.json())
@@ -118,6 +118,7 @@ class WatermarkClient(BaseApiClient):
                 data=model.api_parameters,
                 files=files,
                 headers=self.headers,
+                timeout=_DEFAULT_TIMEOUT,
             )
 
             response.raise_for_status()

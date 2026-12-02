@@ -16,6 +16,8 @@ from stirlingpdf_agent.api_client import StirlingPdfApi
 from stirlingpdf_agent.auth import get_client
 from stirlingpdf_agent.stirlingpdf_agent_models import AddWatermarkModel
 
+from .fixtures import TEST_API_KEY
+
 # ==========================================
 # 1. Package __init__.py Tests
 # ==========================================
@@ -73,8 +75,8 @@ def test_api_client_base_applies_tls_profile():
 
 
 def test_api_client_base_with_token():
-    client = StirlingPdfApi(base_url="http://example.com", token="my-token")
-    assert client.headers["X-API-KEY"] == "my-token"
+    client = StirlingPdfApi(base_url="http://example.com", token=TEST_API_KEY)
+    assert client.headers["X-API-KEY"] == TEST_API_KEY
 
 
 # ==========================================
@@ -100,7 +102,7 @@ def test_add_watermark_success(tmp_path):
     pdf_file = tmp_path / "test.pdf"
     pdf_file.write_bytes(b"%PDF-1.4 dummy pdf content")
 
-    client = StirlingPdfApi(base_url="http://example.com", token="my-token")
+    client = StirlingPdfApi(base_url="http://example.com", token=TEST_API_KEY)
 
     mock_resp = requests.Response()
     mock_resp.status_code = 200
@@ -117,7 +119,7 @@ def test_add_watermark_success(tmp_path):
 
 
 def test_add_watermark_validation_error():
-    client = StirlingPdfApi(base_url="http://example.com", token="my-token")
+    client = StirlingPdfApi(base_url="http://example.com", token=TEST_API_KEY)
     with pytest.raises(ParameterError):
         client.add_watermark("dummy.pdf", watermarkText="CONFIDENTIAL")
 
@@ -126,7 +128,7 @@ def test_add_watermark_http_error(tmp_path):
     pdf_file = tmp_path / "test.pdf"
     pdf_file.write_bytes(b"%PDF-1.4 dummy pdf content")
 
-    client = StirlingPdfApi(base_url="http://example.com", token="my-token")
+    client = StirlingPdfApi(base_url="http://example.com", token=TEST_API_KEY)
 
     # 401 Unauthorized -> AuthError
     mock_resp_401 = requests.Response()
@@ -160,7 +162,7 @@ def test_add_watermark_general_exception(tmp_path):
     pdf_file = tmp_path / "test.pdf"
     pdf_file.write_bytes(b"%PDF-1.4 dummy pdf content")
 
-    client = StirlingPdfApi(base_url="http://example.com", token="my-token")
+    client = StirlingPdfApi(base_url="http://example.com", token=TEST_API_KEY)
     with patch.object(
         client._session, "post", side_effect=Exception("API connection failed")
     ):
