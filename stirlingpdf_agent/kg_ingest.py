@@ -23,7 +23,9 @@ are explicit and partial writes are never acknowledged. Node ids follow
 
 from __future__ import annotations
 
+import hashlib
 import logging
+from pathlib import Path
 import re
 import time
 from typing import Any
@@ -33,7 +35,7 @@ from scion_sdk.ingest import (
     Document,
     Entity,
     EntityRef,
-    IngestBinding,
+    ContractSource,
     IngestError,
     KnowledgeIngest,
     Relationship,
@@ -42,7 +44,14 @@ from scion_sdk.ingest import (
 
 logger = logging.getLogger("stirlingpdf_agent.kg")
 
-_BINDING = IngestBinding(connector="stirlingpdf-mcp", stream="stirlingpdf")
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_BINDING = CONTRACT.bind("stirlingpdf-mcp", "stirlingpdf")
 
 
 def _to_entity(record: dict[str, Any]) -> Entity:
