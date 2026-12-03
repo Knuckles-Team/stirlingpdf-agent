@@ -10,7 +10,7 @@ from scion_sdk.exceptions import (
     require_auth,
 )
 
-from stirlingpdf_agent.api.api_client_base import BaseApiClient, _DEFAULT_TIMEOUT
+from stirlingpdf_agent.api.api_client_base import _DEFAULT_TIMEOUT, BaseApiClient
 from stirlingpdf_agent.api.files import max_file_bytes, read_input
 from stirlingpdf_agent.stirlingpdf_agent_models import Response
 
