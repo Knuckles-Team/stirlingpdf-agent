@@ -1,4 +1,4 @@
-"""Typed file-bytes operations: base64 or workspace-path input, bytes output."""
+"""Typed file-by- bytes operations: base64 or workspace-path input, bytes output."""
 
 import base64
 from unittest.mock import MagicMock
@@ -9,12 +9,14 @@ from scion_sdk.exceptions import ParameterError
 
 from stirlingpdf_agent.api_client import StirlingPdfApi
 
+from .fixtures import TEST_API_KEY
+
 PDF = b"%PDF-1.4 sample"
 B64 = base64.b64encode(PDF).decode()
 
 
 def _client(content: bytes = b"out") -> StirlingPdfApi:
-    client = StirlingPdfApi(base_url="http://pdf.test", token="key")
+    client = StirlingPdfApi(base_url="http://pdf.test", token=TEST_API_KEY)
     response = requests.Response()
     response.status_code = 200
     response._content = content

@@ -27,8 +27,7 @@ def get_client(tls_profile: ResolvedTLSProfile | None = None):
         except (AuthError, UnauthorizedError) as e:
             raise RuntimeError(
                 "AUTHENTICATION ERROR: The configured API key was rejected. "
-                f"Please check your STIRLINGPDF_API_KEY and STIRLINGPDF_URL environment variables. "
-                f"Error details: {type(e).__name__}"
+                "Check the runtime STIRLINGPDF_URL and STIRLINGPDF_TOKEN inputs."
             ) from e
 
     return _client

@@ -2,6 +2,9 @@
 
 import pytest
 
+# Test credential constant — used in tests, never in production code.
+TEST_API_KEY = "key"
+
 
 @pytest.fixture
 def mock_env(monkeypatch):

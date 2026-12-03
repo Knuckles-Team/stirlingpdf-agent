@@ -46,7 +46,7 @@ Build a client straight from the environment:
 ```python
 from stirlingpdf_agent.auth import get_client
 
-api = get_client()        # reads STIRLINGPDF_* from the environment / .env
+api = get_client()  # reads STIRLINGPDF_* from the environment / .env
 result = api.add_watermark("report.pdf", watermarkText="DRAFT")
 ```
 
