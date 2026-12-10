@@ -25,17 +25,17 @@ from __future__ import annotations
 
 import hashlib
 import logging
-from pathlib import Path
 import re
 import time
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
     EntityRef,
-    ContractSource,
     IngestError,
     KnowledgeIngest,
     Relationship,
