@@ -9,6 +9,7 @@ The `stirlingpdf-mcp` server serves its packaged skills, prompts and ontology to
 ## Delivery mapping
 
 Component: stirlingpdf-agent connector
+Part: conn.business.stirlingpdf-agent — stirlingpdf-agent
 
 Code: ../../stirlingpdf_agent/__init__.py
 

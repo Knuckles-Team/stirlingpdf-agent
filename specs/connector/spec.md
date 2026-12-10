@@ -24,6 +24,7 @@ Code: ../../stirlingpdf_agent/api/api_client_watermark.py ../../tests/test_read_
 ## Delivery mapping
 
 Component: stirlingpdf-agent connector
+Part: conn.business.stirlingpdf-agent — stirlingpdf-agent
 
 Code: ../../stirlingpdf_agent/__init__.py
 
