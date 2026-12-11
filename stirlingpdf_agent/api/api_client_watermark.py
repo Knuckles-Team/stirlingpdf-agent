@@ -32,7 +32,7 @@ class WatermarkClient(BaseApiClient):
                 params=params,
                 size_bytes=len(output_bytes) if output_bytes else None,
             )
-        except Exception as e:  # noqa: BLE001 — ingestion is strictly best-effort
+        except Exception as e:  # ingestion is strictly best-effort
             print(f"KG ingest skipped: {type(e).__name__}", file=sys.stderr)
 
     def get_status(self) -> Response:
