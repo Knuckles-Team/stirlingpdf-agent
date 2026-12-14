@@ -61,3 +61,28 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 |---|---|---|---|---|
 | FR-001 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+
+## Cross-connector use cases
+
+The stirlingpdf-agent connector's served record classes join with the classes other fleet connectors serve through the identities below. Each competency question joins a class this connector serves with a declared core class the fleet's queries read.
+
+### CQ-1 Which served pdf operation records do the fleet's action queries cover?
+
+- Join keys: the served pdf operation identity to the action catalog it rolls up onto.
+- OWL: :PdfOperation rdfs:subClassOf core:Action.
+- SHACL: every served pdf operation resolves to its declared core:Action parent.
+- UQL: SELECT ?x WHERE { ?x a stirlingpdf:PdfOperation }.
+
+### CQ-2 Which served pdf tool records do the fleet's tool queries cover?
+
+- Join keys: the served pdf tool identity to the tool catalog it rolls up onto.
+- OWL: :PdfTool rdfs:subClassOf core:Tool.
+- SHACL: every served pdf tool resolves to its declared core:Tool parent.
+- UQL: SELECT ?x WHERE { ?x a stirlingpdf:PdfTool }.
+
+### CQ-3 Which served pdf pipeline records do the fleet's procedure queries cover?
+
+- Join keys: the served pdf pipeline identity to the procedure catalog it rolls up onto.
+- OWL: :PdfPipeline rdfs:subClassOf core:Procedure.
+- SHACL: every served pdf pipeline resolves to its declared core:Procedure parent.
+- UQL: SELECT ?x WHERE { ?x a stirlingpdf:PdfPipeline }.
