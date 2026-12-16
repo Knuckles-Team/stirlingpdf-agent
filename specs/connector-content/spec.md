@@ -86,3 +86,5 @@ The stirlingpdf-agent connector's served record classes join with the classes ot
 - OWL: :PdfPipeline rdfs:subClassOf core:Procedure.
 - SHACL: every served pdf pipeline resolves to its declared core:Procedure parent.
 - UQL: SELECT ?x WHERE { ?x a stirlingpdf:PdfPipeline }.
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R006; it resolves against pipelines' main when its hosting PR merges).
