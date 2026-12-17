@@ -6,6 +6,10 @@ Governing spec: [spec.md](spec.md).
 |---|---|---|---|
 | T-001 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py::test_default_content_surfaces` (planned) | `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. |
 | T-002 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R002` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The served Turtle declares none of the listed core terms. |
+| T-003 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R005` | `tests/test_agent_rows.py` | The prompt `stirlingpdf-document-processor` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `stirlingpdf-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-005 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `stirlingpdf-platform-administrator` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `stirlingpdf-security-officer` has exactly one row and the row names only tools the prompt holds. |
 
 ## Negative and boundary cases
 

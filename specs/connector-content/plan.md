@@ -222,6 +222,10 @@ None. The constitution check passed.
 
 - `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R001`: `stirlingpdf-mcp` in `pyproject.toml` runs `scion_sdk.cli:serve`, which builds the server from the `scion_sdk.connector` entry point `stirlingpdf_agent:connector` (`stirlingpdf_agent/__init__.py:9`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
 - `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R002`: the ontology loader reads `stirlingpdf_agent/ontology/` at server start; the engine imports the served pack and finds no redeclared core term.
+- `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R005`: MCP `prompts/list` -> `stirlingpdf_agent/prompts/stirlingpdf-document-processor.json` served by the SDK from the package.
+- `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `stirlingpdf_agent/prompts/stirlingpdf-operator.json` served by the SDK from the package.
+- `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `stirlingpdf_agent/prompts/stirlingpdf-platform-administrator.json` served by the SDK from the package.
+- `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `stirlingpdf_agent/prompts/stirlingpdf-security-officer.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

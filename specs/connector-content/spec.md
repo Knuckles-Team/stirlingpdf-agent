@@ -44,11 +44,19 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 
 - **FR-001**: Default content. Rows: `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R001`.
 - **FR-002**: The pack extends only the core ontology. Rows: `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R002`.
+- **FR-003**: Document processor agent. Rows: `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R005`.
+- **FR-004**: Stirling PDF operator agent. Rows: `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R006`.
+- **FR-005**: Platform administrator agent. Rows: `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R007`.
+- **FR-006**: Security officer agent. Rows: `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R008`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R001`.
 - **SC-002**: The served Turtle declares none of the listed core terms. Rows: `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `stirlingpdf-document-processor` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R005`.
+- **SC-004**: The prompt `stirlingpdf-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R006`.
+- **SC-005**: The prompt `stirlingpdf-platform-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R007`.
+- **SC-006**: The prompt `stirlingpdf-security-officer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R008`.
 
 ## Assumptions
 
@@ -61,6 +69,10 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 |---|---|---|---|---|
 | FR-001 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+| FR-003 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-STIRLINGPDF-AGENT-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 
