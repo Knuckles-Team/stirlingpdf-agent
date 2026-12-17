@@ -327,3 +327,9 @@ ROLES = (
         "platform-administrator", tasks=("check-server-status", "record-tools-in-graph")
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "stirlingpdf_ingest_tools": "write",
+}
