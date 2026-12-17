@@ -229,6 +229,8 @@ curl -s http://localhost:8000/health        # {"status":"OK"}
 |---|---|---|
 | `STIRLINGPDF_URL` | Required | Stirling PDF service base URL |
 | `STIRLINGPDF_API_KEY` | _(empty)_ | API key for the Stirling PDF service (sent as `X-API-KEY`) |
+| `STIRLINGPDF_TOKEN` | _(empty)_ | Also read as the API key |
+| `STIRLINGPDF_MAX_FILE_BYTES` | `26214400` (25 MiB) | Largest document accepted as input or returned as output; larger documents belong in object storage |
 | `TLS_PROFILE` | _(empty)_ | Named `AgentConfig` transport-security profile; verification is mandatory |
 | `TLS_PROFILES_REF` | _(empty)_ | Runtime secret reference for the TLS profile catalog |
 | `PDFTOOL` | `True` | Register the PDF tool set |
