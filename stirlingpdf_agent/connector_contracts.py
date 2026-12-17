@@ -331,5 +331,10 @@ ROLES = (
 #: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
+    "stirlingpdf_add_password": "destructive",
+    "stirlingpdf_compress_pdf": "write",
     "stirlingpdf_ingest_tools": "write",
+    "stirlingpdf_rotate_pdf": "write",
+    "stirlingpdf_sanitize_pdf": "destructive",
+    "stirlingpdf_split_pdf": "write",
 }
