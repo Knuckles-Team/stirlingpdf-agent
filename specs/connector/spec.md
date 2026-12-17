@@ -55,11 +55,13 @@ The fleet operator and the engine rely on this behaviour of `stirlingpdf-agent`:
 
 - **FR-001**: Read-only status operation. Rows: `CONN-STIRLINGPDF-AGENT-R001`.
 - **FR-002**: Fleet name. Rows: `CONN-STIRLINGPDF-AGENT-R002`.
+- **FR-003**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-STIRLINGPDF-AGENT-R004`.
 
 ## Success Criteria
 
 - **SC-001**: `tests/test_read_only_status.py` must show: the tool is listed with the read-only annotation, calls the status route with the API key header, maps a 401 response to an authentication error, and succeeds with no API key configured. Rows: `CONN-STIRLINGPDF-AGENT-R001`.
 - **SC-002**: Every connector name in the package is `stirlingpdf-mcp`. Rows: `CONN-STIRLINGPDF-AGENT-R002`.
+- **SC-003**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-STIRLINGPDF-AGENT-R004`.
 
 ## Assumptions
 
@@ -72,3 +74,4 @@ The fleet operator and the engine rely on this behaviour of `stirlingpdf-agent`:
 |---|---|---|---|---|
 | FR-001 | `CONN-STIRLINGPDF-AGENT-R001` | plan.md Production caller chain | T-001 | tests/test_read_only_status.py::test_status_tool_is_listed_read_only |
 | FR-002 | `CONN-STIRLINGPDF-AGENT-R002` | plan.md Production caller chain | T-002 | tests/test_fleet_name.py::test_connector_name_is_the_fleet_name |
+| FR-003 | `CONN-STIRLINGPDF-AGENT-R004` | plan.md Production caller chain | T-003 | tests/test_prompt_approval.py::test_every_prompt_waits_for_approval_on_the_destructive_tools_it_names |

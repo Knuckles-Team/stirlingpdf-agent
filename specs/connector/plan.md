@@ -255,6 +255,7 @@ None. The constitution check passed.
 
 - `CONN-STIRLINGPDF-AGENT-R001`: an MCP client calls `stirlingpdf_get_status` in `stirlingpdf_agent/mcp_server.py`, which calls `get_status` (`stirlingpdf_agent/api/api_client_watermark.py:37`).
 - `CONN-STIRLINGPDF-AGENT-R002`: `stirlingpdf-mcp` in `pyproject.toml` runs `scion_sdk.cli:serve`, which builds the server from the `scion_sdk.connector` entry point `stirlingpdf_agent:connector` (`stirlingpdf_agent/__init__.py:9`); `connector_name("stirlingpdf_agent")` in the SDK resolves the same entry point name for the content pack, the manifest and the ingest binding.
+- `CONN-STIRLINGPDF-AGENT-R004`: MCP `prompts/list` reaches the prompts under `stirlingpdf_agent/prompts/`; the destructive declaration of each served tool is what the caller's approval rules read before a call.
 
 ## Cross-repo seams
 
