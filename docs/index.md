@@ -1,16 +1,23 @@
-# stirlingpdf-agent
+# Stirling PDF
 
-Stirling PDF **MCP Server + A2A Agent** for the Arbora ecosystem — a typed,
-deterministic toolkit for performing PDF operations through a Stirling PDF service.
+Connects to Stirling PDF to merge, split, rotate, compress and sanitize files, and to add watermarks or passwords.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `stirlingpdf-agent`, maintained alongside
-    every release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/stirlingpdf-agent)](https://pypi.org/project/stirlingpdf-agent/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/stirlingpdf-agent)](https://github.com/Knuckles-Team/stirlingpdf-agent/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/stirlingpdf-agent)
+- Can you merge these three PDFs into one file?
+- How large is the file after compression?
+- Which pages should I split the document on?
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="Stirling PDF tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install stirlingpdf-agent
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `stirlingpdf_add_password`, `stirlingpdf_add_watermark`, `stirlingpdf_compress_pdf`, `stirlingpdf_merge_pdfs`.
 
 ## Overview
 
