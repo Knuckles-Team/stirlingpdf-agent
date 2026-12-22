@@ -507,7 +507,7 @@ to just this package. Ask your agent to **"deploy `stirlingpdf-agent` with agent
 
 | Install mode | Command |
 |------|---------|
-| Bare-metal, prod (PyPI) | `uvx stirlingpdf-mcp` · or `uv tool install stirlingpdf-agent` |
+| Bare-metal, prod (PyPI) | `uvx --from "stirlingpdf-agent[mcp]" stirlingpdf-mcp` · or `uv tool install stirlingpdf-agent` |
 | Bare-metal, dev (editable) | `uv pip install -e ".[all]"` · or `pip install -e ".[all]"` |
 | Container, prod | deploy `knucklessg1/stirlingpdf-agent@sha256:<digest>` via docker-compose / swarm / podman / podman-compose / kubernetes |
 | Container, dev (editable) | deploy `docker/compose.dev.yml` (source-mounted at `/src`; edits live on restart) |
